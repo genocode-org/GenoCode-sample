@@ -51,7 +51,7 @@ adds one idea to the step before. The comment at the top of each file says what'
 
 The other files:
 
-- `src/CreatureCanvas.jsx`: step 1's code as a React component, which steps 2 to 6 use.
+- `src/CreatureCanvas.jsx`: step 1's code as a React component, which steps 2 to 7 use.
 - `src/GeneControl.jsx`: a gene's control from `@genocode/controls` as a React component.
 - `src/creatures`: short creatures written for this sample: a snowman, a flower and a
   caterpillar, each under 60 lines of GenoCode, for step 6 a sprout and a clover, and for
