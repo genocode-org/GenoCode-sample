@@ -1,7 +1,7 @@
 {
   "name": "genocode-sample",
   "private": true,
-  "description": "A small React site that shows what @genocode/core, @genocode/render and @genocode/controls can do.",
+  "description": "A small React site that shows what @genocode/core, @genocode/render, @genocode/controls and @genocode/music can do.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
   "dependencies": {
     "@genocode/controls": "0.6.0",
     "@genocode/core": "0.13.0",
+    "@genocode/music": "0.1.0",
     "@genocode/render": "0.16.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

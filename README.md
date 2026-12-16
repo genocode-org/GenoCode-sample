@@ -29,7 +29,7 @@ Then open the address it prints (usually http://localhost:5173).
 
 ## The steps
 
-The site has six steps. Each one is a sample by itself, in one file in `src/steps`, and each
+The site has seven steps. Each one is a sample by itself, in one file in `src/steps`, and each
 adds one idea to the step before. The comment at the top of each file says what's new.
 
 1. **Show** (`Step1Show.jsx`): a creature on a canvas in three calls: `check`, `build` and
@@ -43,18 +43,22 @@ adds one idea to the step before. The comment at the top of each file says what'
    The flower says `shuffle variants`, so its variants come in a random order.
 6. **Kits** (`Step6Kits.jsx`): two creatures share a leaf from a kit. A kit is a file of parts that
    creatures take with a `use` line; `check(code, { kits })` is given the kit's text.
+7. **Music** (`Step7Music.jsx`): play a song or use the microphone, and the creature dances.
+   `MusicPlayer` from `@genocode/music` turns the sound into numbers (`player.inputs()`), which
+   go to `build` for the creature to read as `beat` and `music.bass`, `music.hit`, `music.note`.
 
 The other files:
 
 - `src/CreatureCanvas.jsx`: step 1's code as a React component, which steps 2 to 6 use.
 - `src/GeneControl.jsx`: a gene's control from `@genocode/controls` as a React component.
 - `src/creatures`: short creatures written for this sample: a snowman, a flower and a
-  caterpillar, each under 60 lines of GenoCode, and for step 6 a sprout and a clover.
+  caterpillar, each under 60 lines of GenoCode, for step 6 a sprout and a clover, and for
+  step 7 Pulse, which moves with music.
   `src/creatures.js` lists them. Bigger creatures come with `@genocode/core`;
   `src/creatures.js` says how to try one.
 - `src/kits/Garden.genie`: the kit with the leaf that step 6's creatures share.
 - `src/App.jsx`: the page with the step buttons.
-- `src/styles.css`: the styling of the six steps.
+- `src/styles.css`: the styling of the seven steps.
 - `article.html`, `src/article.js` and `src/article.css`: the article page (see below).
 
 ## Use it in your own site
@@ -62,7 +66,7 @@ The other files:
 The libraries are on npm, and none of them need React:
 
 ```
-npm install @genocode/core @genocode/render @genocode/controls
+npm install @genocode/core @genocode/render @genocode/controls @genocode/music
 ```
 
 Start from step 1: it's the smallest page that shows a creature. Each later step adds one idea,
@@ -74,7 +78,7 @@ so take only the ideas you need.
 in it. They sit in the text the way pictures do: the flower is as wide as the text, and the
 caterpillar stands beside the paragraphs, which flow round it. Each one has buttons for its
 variants under it. Open it at http://localhost:5173/article.html, or with the link at the top of
-the six steps.
+the seven steps.
 
 ![The article page: text about garden visitors flowing round a wriggling caterpillar](docs/article.png)
 

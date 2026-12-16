@@ -9,6 +9,7 @@ import flower from "./creatures/Flower.genie?raw";
 import caterpillar from "./creatures/Caterpillar.genie?raw";
 import sprout from "./creatures/Sprout.genie?raw";
 import clover from "./creatures/Clover.genie?raw";
+import pulse from "./creatures/Pulse.genie?raw";
 import garden from "./kits/Garden.genie?raw";
 
 export const creatures = [
@@ -23,3 +24,6 @@ export const kitCreatures = [
   { name: "Clover", code: clover },
 ];
 export const kits = { Garden: garden };
+
+// Step 7's creature, which moves with music.
+export const musicCreature = { name: "Pulse", code: pulse };
