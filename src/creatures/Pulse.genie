@@ -1,0 +1,32 @@
+creature Pulse
+// A ball with a ring of arms that dances to music. With no music playing it rests.
+// The ball swells with the bass, the arms swing out on every beat, the colour follows
+// the note being played, and it flashes bright on each drum hit.
+
+gene swell = 0.5 in 0..1 // how much the ball swells with the bass
+gene reach = 35 in 0..60 // how far the arms swing out on each beat
+gene arm_length = 4 in 2..6 // how many balls make up each arm
+
+pitch -50 // face up and a little towards you: the turtle starts facing you
+
+// The colour of the note being played, brighter on each hit.
+colour hsv(music.note, 0.7, 0.6 + 0.4 * music.hit)
+
+// The ball in the middle.
+let size = 1.6 * (1 + swell * music.bass)
+shape ball
+lay { grow size }
+
+// Eight arms, each a row of balls that get smaller towards the tip.
+for i from 0 to 7 {
+  branch {
+    roll i * 45
+    pitch 50 + reach * bump(beat) // out on the beat, back in before the next one
+    forward size / 2 // from the middle to the ball's skin
+    repeat arm_length {
+      lay { grow 0.5 }
+      forward 0.45
+      grow 0.85
+    }
+  }
+}

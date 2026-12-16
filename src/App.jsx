@@ -8,6 +8,7 @@ import Step3Genes from "./steps/Step3Genes.jsx";
 import Step4Breed from "./steps/Step4Breed.jsx";
 import Step5Morph from "./steps/Step5Morph.jsx";
 import Step6Kits from "./steps/Step6Kits.jsx";
+import Step7Music from "./steps/Step7Music.jsx";
 
 const steps = [
   {
@@ -45,6 +46,12 @@ const steps = [
     file: "Step6Kits.jsx",
     about: "Two creatures share a leaf from a kit. Change the kit, and both creatures change.",
     Component: Step6Kits,
+  },
+  {
+    title: "7. Music",
+    file: "Step7Music.jsx",
+    about: "Play a song or use the microphone, and the creature dances to it.",
+    Component: Step7Music,
   },
 ];
 
