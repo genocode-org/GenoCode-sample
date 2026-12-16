@@ -1,0 +1,24 @@
+creature Clover
+// Four round leaves from the Garden kit in a ring, turning slowly.
+// The block after `use Garden` gives the kit's genes this creature's own values.
+
+use Garden {
+  leaf.size = 1.6
+  leaf.width = 1.1
+}
+
+gene leaves = 4 in 3..6 step 1 // how many leaves
+gene spin = 20 in 0..60 // how fast it turns, in degrees a second
+
+roll spin * time
+for i from 1 to leaves {
+  branch {
+    roll i * 360 / leaves
+    pitch 90
+    pitch -10 // tip the leaf towards you a little
+    leaf
+  }
+}
+shape ball
+colour hsv(60, 0.4, 1)
+lay { grow 0.4 }

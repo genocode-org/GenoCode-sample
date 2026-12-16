@@ -8,6 +8,9 @@ gene breathe = 8 in 0..20 // how far the petals open and close as time goes by
 gene petal = hsv(320, 0.7, 1) in hsv(260, 0.3, 0.6)..hsv(360, 1, 1) // the petals' colour
 gene middle = hsv(50, 0.9, 1) in hsv(20, 0.5, 0.7)..hsv(70, 1, 1) // the middle's colour
 
+// Morphing goes through the variants below in a random order, not the order they're written in.
+shuffle variants
+
 pitch -50 // face up and a little towards you: the turtle starts facing you
 
 // The middle.
@@ -43,4 +46,12 @@ variant Daisy {
   petal_width = 0.45
   open = 80
   petal = hsv(280, 0.35, 1)
+}
+
+// Long red petals, half open.
+variant Poppy {
+  petal_length = 3.8
+  petal_width = 1.1
+  open = 45
+  petal = hsv(355, 0.85, 1)
 }

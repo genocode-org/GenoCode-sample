@@ -1,0 +1,32 @@
+creature Sprout
+// A stem with four pairs of leaves and a bud on top. The leaves come from the Garden kit.
+// It nods gently as time goes by.
+
+use Garden
+
+gene gap = 1 in 0.5..2 // how much stem there is between one pair of leaves and the next
+gene lean = 50 in 10..80 // how far the leaves lean out from the stem
+gene nod = 4 in 0..12 // how far it nods, in degrees
+gene bud = hsv(330, 0.6, 1) in hsv(0, 0.3, 0.7)..hsv(360, 1, 1) // the bud's colour
+
+pitch -90 // face up: the turtle starts facing you
+repeat 4 as i {
+  // A pair of leaves, a quarter turn round from the pair below.
+  for side from 0 to 1 {
+    branch {
+      roll 45 + i * 90 + side * 180
+      pitch lean
+      leaf
+    }
+  }
+  // A piece of stem.
+  shape ball
+  colour hsv(100, 0.6, 0.5)
+  forward gap / 2
+  lay { grow (0.2, 0.2, gap) }
+  forward gap / 2
+  yaw nod * wave(time / 3)
+}
+shape ball
+colour bud
+lay { grow 0.6 }
