@@ -128,6 +128,11 @@ textarea {
   font-size: 13px;
 }
 
+/* Step 6: a kit's genes have longer names, such as Garden.leaf.size. */
+.genes.wide label {
+  grid-template-columns: 130px 1fr 60px;
+}
+
 .genes span {
   overflow: hidden;
   text-overflow: ellipsis;

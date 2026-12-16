@@ -29,7 +29,7 @@ Then open the address it prints (usually http://localhost:5173).
 
 ## The steps
 
-The site has five steps. Each one is a sample by itself, in one file in `src/steps`, and each
+The site has six steps. Each one is a sample by itself, in one file in `src/steps`, and each
 adds one idea to the step before. The comment at the top of each file says what's new.
 
 1. **Show** (`Step1Show.jsx`): a creature on a canvas in three calls: `check`, `build` and
@@ -40,16 +40,21 @@ adds one idea to the step before. The comment at the top of each file says what'
 4. **Breed** (`Step4Breed.jsx`): a grid of mutants and children, with `mutate`, `breed` and
    `Thumbnails`.
 5. **Morph** (`Step5Morph.jsx`): a smooth loop through the creature's variants, with `morph`.
+   The flower says `shuffle variants`, so its variants come in a random order.
+6. **Kits** (`Step6Kits.jsx`): two creatures share a leaf from a kit. A kit is a file of parts that
+   creatures take with a `use` line; `check(code, { kits })` is given the kit's text.
 
 The other files:
 
-- `src/CreatureCanvas.jsx`: step 1's code as a React component, which steps 2 to 5 use.
+- `src/CreatureCanvas.jsx`: step 1's code as a React component, which steps 2 to 6 use.
 - `src/GeneControl.jsx`: a gene's control from `@genocode/controls` as a React component.
-- `src/creatures`: three short creatures written for this sample (a snowman, a flower and a
-  caterpillar), each about 40 lines of GenoCode. `src/creatures.js` lists them. Bigger creatures
-  come with `@genocode/core`; `src/creatures.js` says how to try one.
+- `src/creatures`: short creatures written for this sample: a snowman, a flower and a
+  caterpillar, each under 60 lines of GenoCode, and for step 6 a sprout and a clover.
+  `src/creatures.js` lists them. Bigger creatures come with `@genocode/core`;
+  `src/creatures.js` says how to try one.
+- `src/kits/Garden.genie`: the kit with the leaf that step 6's creatures share.
 - `src/App.jsx`: the page with the step buttons.
-- `src/styles.css`: the styling of the five steps.
+- `src/styles.css`: the styling of the six steps.
 - `article.html`, `src/article.js` and `src/article.css`: the article page (see below).
 
 ## Use it in your own site
@@ -69,7 +74,7 @@ so take only the ideas you need.
 in it. They sit in the text the way pictures do: the flower is as wide as the text, and the
 caterpillar stands beside the paragraphs, which flow round it. Each one has buttons for its
 variants under it. Open it at http://localhost:5173/article.html, or with the link at the top of
-the five steps.
+the six steps.
 
 ![The article page: text about garden visitors flowing round a wriggling caterpillar](docs/article.png)
 

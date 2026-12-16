@@ -7,6 +7,7 @@ import Step2Code from "./steps/Step2Code.jsx";
 import Step3Genes from "./steps/Step3Genes.jsx";
 import Step4Breed from "./steps/Step4Breed.jsx";
 import Step5Morph from "./steps/Step5Morph.jsx";
+import Step6Kits from "./steps/Step6Kits.jsx";
 
 const steps = [
   {
@@ -38,6 +39,12 @@ const steps = [
     file: "Step5Morph.jsx",
     about: "The creature changes smoothly into each of its variants, round and round.",
     Component: Step5Morph,
+  },
+  {
+    title: "6. Kits",
+    file: "Step6Kits.jsx",
+    about: "Two creatures share a leaf from a kit. Change the kit, and both creatures change.",
+    Component: Step6Kits,
   },
 ];
 

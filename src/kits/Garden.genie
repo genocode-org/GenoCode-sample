@@ -1,0 +1,16 @@
+kit Garden
+// Parts that garden creatures share. Each creature that uses the kit gets its own values for
+// the kit's genes, so one creature can have long leaves and another short ones.
+
+// A leaf, from where the turtle is to as far as it reaches. The turtle ends at the leaf's tip.
+part leaf {
+  gene size = 1.2 in 0.5..2.5 // how long the leaf is
+  gene width = 0.5 in 0.2..1.2 // how wide the leaf is
+  gene tint = hsv(110, 0.7, 0.8) in hsv(60, 0.4, 0.5)..hsv(160, 1, 1) // the leaf's colour
+  shape ball
+  colour tint
+  shine 0
+  forward size / 2
+  lay { grow (width, 0.1, size) }
+  forward size / 2
+}
