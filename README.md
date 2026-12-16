@@ -11,6 +11,8 @@ libraries can do in a web page:
   a canvas.
 - [`@genocode/controls`](https://www.npmjs.com/package/@genocode/controls) makes a slider, colour
   picker, checkbox or menu for each gene.
+- [`@genocode/music`](https://www.npmjs.com/package/@genocode/music) turns a song or the
+  microphone into numbers a creature can dance to.
 
 ![Step 3 of the sample: a snowman's code, the snowman in 3D, and a control for each of its genes](docs/step3-genes.png)
 
