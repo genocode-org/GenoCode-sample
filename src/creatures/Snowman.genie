@@ -7,12 +7,12 @@ gene sway = 6 in 0..15 // how far it sways, in degrees
 gene nose = 1 in 0.3..2 // how long the carrot nose is
 gene snow = hsv(200, 0.1, 1) in hsv(180, 0, 0.7)..hsv(240, 0.4, 1) // the snow's colour
 
-pitch -90 // face up: the turtle starts facing you
+turn up 90 // face up: the turtle starts facing you
 shape ball
 colour snow
 repeat 3 {
   lay
-  yaw sway * wave(time / 3) // lean a little more with every ball
+  turn left sway * wave(time / 3) // lean a little more with every ball
   forward 0.8
   grow shrink
 }
@@ -20,7 +20,7 @@ repeat 3 {
 // Back to the middle of the top ball, then turn to face forward for the nose.
 grow 1 / shrink
 back 0.8
-pitch 90
+turn down 90
 forward 0.4 + nose / 2
 shape cone
 colour hsv(28, 0.9, 1)

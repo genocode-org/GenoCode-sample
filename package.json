@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@genocode/controls": "0.6.0",
-    "@genocode/core": "0.13.0",
+    "@genocode/core": "0.13.2",
     "@genocode/music": "0.1.3",
     "@genocode/render": "0.16.0",
     "react": "19.3.1",
