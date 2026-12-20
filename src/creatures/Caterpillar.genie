@@ -9,13 +9,13 @@ gene first = 100 in 60..180 // the first ball's colour, in degrees round the col
 gene rainbow = 6 in 0..12 // how far the colour moves on at every ball
 
 shape ball
-yaw 90 // face to the right: the turtle starts facing you
+turn left 90 // to your right: the turtle starts facing you, so its left is your right
 back 5 // start at the left, so the chain is in the middle
 repeat 20 as i {
   colour hsv(first + rainbow * i, 0.8, 1)
   lay
   // A wave runs along the chain: each ball is a bit further along it than the last.
-  pitch bend + wriggle * wave(time / 2 - i / 10)
+  turn down bend + wriggle * wave(time / 2 - i / 10)
   forward 0.7
   grow thin
 }

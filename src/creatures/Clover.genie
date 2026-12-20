@@ -10,12 +10,12 @@ use Garden {
 gene leaves = 4 in 3..6 step 1 // how many leaves
 gene spin = 20 in 0..60 // how fast it turns, in degrees a second
 
-roll spin * time
+roll right spin * time
 for i from 1 to leaves {
   branch {
-    roll i * 360 / leaves
-    pitch 90
-    pitch -10 // tip the leaf towards you a little
+    roll right i * 360 / leaves
+    turn down 90
+    turn up 10 // tip the leaf towards you a little
     leaf
   }
 }

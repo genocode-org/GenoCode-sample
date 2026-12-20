@@ -11,7 +11,7 @@ gene middle = hsv(50, 0.9, 1) in hsv(20, 0.5, 0.7)..hsv(70, 1, 1) // the middle'
 // Morphing goes through the variants below in a random order, not the order they're written in.
 shuffle variants
 
-pitch -50 // face up and a little towards you: the turtle starts facing you
+turn up 50 // face up and a little towards you: the turtle starts facing you
 
 // The middle.
 shape ball
@@ -24,8 +24,8 @@ colour petal
 shine 0
 for i from 0 to 7 {
   branch {
-    roll i * 45
-    pitch open + breathe * wave(time / 4)
+    roll right i * 45
+    turn down open + breathe * wave(time / 4)
     forward petal_length / 2
     // A ball squashed into a petal.
     lay { grow (petal_width, 0.15, petal_length) }
